@@ -1,7 +1,7 @@
 package com.metrolist.music.zuno
 
 object ZunoLinks {
-    const val LANDING_PAGE = "https://pairingzuno.netlify.app"
+    const val LANDING_PAGE = "https://cyberengeneering7-bli.github.io/ZUNO/pairing"
 
     fun listenInvite(code: String): String {
         val link =

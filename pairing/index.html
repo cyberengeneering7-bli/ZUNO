@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Join ZUNO room</title>
+  <style>
+    :root { color-scheme: dark; font-family: system-ui, -apple-system, sans-serif; }
+    body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: #0c1017; color: #f4f7fb; }
+    main { width: min(92vw, 440px); box-sizing: border-box; padding: 32px 24px; text-align: center; }
+    .logo { width: 64px; height: 64px; margin: 0 auto 18px; border-radius: 18px; display: grid; place-items: center; background: #7c4dff; font-size: 30px; font-weight: 800; }
+    .card { padding: 28px 22px; border: 1px solid #293241; border-radius: 24px; background: #151b25; box-shadow: 0 16px 50px #0005; }
+    h1 { margin: 0 0 10px; font-size: 26px; }
+    p { color: #aeb8c7; line-height: 1.5; }
+    code { display: block; margin: 22px 0; padding: 16px 12px; border-radius: 14px; background: #0b0f15; color: #cbbcff; font: 700 30px ui-monospace, SFMono-Regular, monospace; letter-spacing: .16em; overflow-wrap: anywhere; }
+    button, a.button { width: 100%; box-sizing: border-box; display: block; border: 0; border-radius: 14px; padding: 14px 18px; font: 700 16px system-ui, sans-serif; cursor: pointer; text-decoration: none; }
+    .primary { background: #9b7bff; color: #130b2b; }
+    .secondary { margin-top: 10px; background: #252e3c; color: #f4f7fb; }
+    .hint { margin: 18px 0 0; font-size: 13px; }
+    #status { min-height: 20px; margin-top: 14px; color: #aeb8c7; font-size: 13px; }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="logo">Z</div>
+    <section class="card">
+      <h1>Join a ZUNO room</h1>
+      <p id="message">Your room code is ready.</p>
+      <code id="code">—</code>
+      <a id="open" class="button primary" href="#">Open in ZUNO</a>
+      <button id="copy" class="secondary" type="button">Copy room code</button>
+      <p class="hint">ZUNO installed nahi hai? Pehle APK install karo, phir “Open in ZUNO” dabao.</p>
+      <div id="status" role="status"></div>
+    </section>
+  </main>
+  <script>
+    (() => {
+      const params = new URLSearchParams(location.search);
+      const code = (params.get('code') || params.get('room') || '').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 8);
+      const codeEl = document.getElementById('code');
+      const openEl = document.getElementById('open');
+      const copyEl = document.getElementById('copy');
+      const messageEl = document.getElementById('message');
+      const statusEl = document.getElementById('status');
+      codeEl.textContent = code || 'NO CODE';
+      if (!code) {
+        messageEl.textContent = 'Link mein valid room code nahi mila.';
+        openEl.removeAttribute('href');
+        openEl.style.opacity = '.5';
+        openEl.style.pointerEvents = 'none';
+        copyEl.disabled = true;
+        return;
+      }
+      const deepLink = `zuno://listen?code=${encodeURIComponent(code)}`;
+      openEl.href = deepLink;
+      copyEl.addEventListener('click', async () => {
+        try {
+          await navigator.clipboard.writeText(code);
+          statusEl.textContent = 'Room code copied.';
+        } catch (_) {
+          statusEl.textContent = `Room code: ${code}`;
+        }
+      });
+      openEl.addEventListener('click', () => {
+        statusEl.textContent = 'ZUNO open ho raha hai…';
+      });
+    })();
+  </script>
+</body>
+</html>
