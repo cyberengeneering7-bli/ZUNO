@@ -45,13 +45,13 @@ sealed class Screens(
         route = "library"
     )
 
-    // Account tab shares the existing account screen so the top avatar and
-    // bottom tab open the same login/profile flow.
+    // Account tab uses a dedicated route because "account" is the existing
+    // library/content screen opened by the top account avatar.
     object Account : Screens(
         titleId = R.string.account,
         iconIdInactive = R.drawable.account,
         iconIdActive = R.drawable.account,
-        route = "account"
+        route = "zuno_account"
     )
 
     companion object {
