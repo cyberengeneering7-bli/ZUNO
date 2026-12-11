@@ -94,6 +94,7 @@ import com.metrolist.music.ui.component.IntegrationCard
 import com.metrolist.music.ui.component.IntegrationCardItem
 import com.metrolist.music.ui.utils.backToMain
 import com.metrolist.music.utils.rememberPreference
+import com.metrolist.music.zuno.ZunoPanel
 import kotlinx.coroutines.flow.collectLatest
 import androidx.compose.animation.core.spring
 
@@ -112,12 +113,26 @@ fun ListenTogetherSettings(navController: NavController) {
     val logs by manager.logs.collectAsStateWithLifecycle()
     val blockedUsernames by manager.blockedUsernames.collectAsStateWithLifecycle()
 
-    val servers = remember { ListenTogetherServers.servers }
+    var servers by remember { mutableStateOf(ListenTogetherServers.servers) }
     var serverUrl by rememberPreference(ListenTogetherServerUrlKey, ListenTogetherServers.defaultServerUrl)
     var username by rememberPreference(ListenTogetherUsernameKey, "")
     var autoApprovalJoins by rememberPreference(ListenTogetherAutoApprovalKey, false)
     var autoApproveSuggestions by rememberPreference(ListenTogetherAutoApproveSuggestionsKey, false)
     var syncHostVolume by rememberPreference(ListenTogetherSyncVolumeKey, true)
+
+    LaunchedEffect(Unit) {
+        ZunoPanel.refreshTogetherServers(context)?.let { remoteServers ->
+            val remote = remoteServers.map { server ->
+                ListenTogetherServer(
+                    name = "Admin: ${server.url.substringAfter(\"://\").substringBefore('/')}",
+                    url = server.url,
+                    location = "Admin panel",
+                    operator = "ZUNO",
+                )
+            }
+            servers = remote + ListenTogetherServers.servers.filterNot { builtIn -> remote.any { it.url == builtIn.url } }
+        }
+    }
 
     var showServerUrlDialog by rememberSaveable { mutableStateOf(false) }
     var showUsernameDialog by rememberSaveable { mutableStateOf(false) }
@@ -360,7 +375,7 @@ fun ListenTogetherSettings(navController: NavController) {
         )
 
         // Settings section using IntegrationCard
-        val selectedServer = remember(serverUrl) { ListenTogetherServers.findByUrl(serverUrl) }
+        val selectedServer = remember(serverUrl, servers) { servers.firstOrNull { it.url == serverUrl } }
 
         Column(modifier = Modifier.padding(horizontal = 16.dp)) {
             IntegrationCard(

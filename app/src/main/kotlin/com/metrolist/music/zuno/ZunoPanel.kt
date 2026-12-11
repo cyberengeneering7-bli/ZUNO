@@ -11,6 +11,7 @@ package com.metrolist.music.zuno
 import android.content.Context
 import android.os.Build
 import com.metrolist.music.BuildConfig
+import com.metrolist.music.constants.ListenTogetherServerUrlKey
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -29,6 +30,7 @@ import java.net.URL
 import java.time.Instant
 import java.time.OffsetDateTime
 import java.util.UUID
+import com.metrolist.music.utils.safeDataStoreEdit
 
 object ZunoPanelConfig {
     // Supabase -> Project Settings -> API
@@ -189,6 +191,10 @@ object ZunoPanel {
                     servers.forEach { put(JSONObject().put("url", it.url).put("priority", it.priority)) }
                 }.toString(),
             ).apply()
+            c.safeDataStoreEdit { preferences ->
+                preferences[ListenTogetherServerUrlKey] =
+                    servers.firstOrNull()?.url ?: "wss://metroserverx.meowery.eu/ws"
+            }
             servers
         } catch (_: Exception) {
             null
