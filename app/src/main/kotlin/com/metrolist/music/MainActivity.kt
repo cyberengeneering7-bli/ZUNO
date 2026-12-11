@@ -234,6 +234,7 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import com.metrolist.music.zuno.ZunoPanel
 import timber.log.Timber
 import java.util.Locale
 import javax.inject.Inject
@@ -412,6 +413,10 @@ class MainActivity : FragmentActivity() {
 
         // Initialize Listen Together manager
         listenTogetherManager.initialize()
+        lifecycleScope.launch(Dispatchers.IO) {
+            // Admin-panel server changes are cached before the user opens Listen Together.
+            ZunoPanel.refreshTogetherServers(applicationContext)
+        }
 
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) {
             val locale =

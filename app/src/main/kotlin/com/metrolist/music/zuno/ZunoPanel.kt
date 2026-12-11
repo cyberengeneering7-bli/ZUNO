@@ -94,6 +94,11 @@ data class ZunoGateState(
     val announcement: ZunoAnnouncement? = null,
 )
 
+data class ZunoTogetherServer(
+    val url: String,
+    val priority: Int,
+)
+
 private fun JSONObject.str(name: String): String? = if (isNull(name)) null else optString(name)
 
 object ZunoPanel {
@@ -102,6 +107,7 @@ object ZunoPanel {
     private const val PENDING_ANALYTICS_KEY = "pending_analytics_events"
     private const val MAX_PENDING_ANALYTICS = 120
     private const val RECENT_SONGS_KEY = "recent_songs"
+    private const val TOGETHER_SERVERS_KEY = "together_servers"
     private const val MAX_RECENT_SONGS = 20
     private const val MAX_PENDING_PLAYS = 60
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
@@ -111,6 +117,19 @@ object ZunoPanel {
     private val pendingAnalyticsFlushMutex = Mutex()
 
     private fun prefs(c: Context) = c.applicationContext.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
+
+    fun cachedTogetherServers(c: Context): List<ZunoTogetherServer> =
+        try {
+            val array = JSONArray(prefs(c).getString(TOGETHER_SERVERS_KEY, "[]") ?: "[]")
+            (0 until array.length()).mapNotNull { index ->
+                val item = array.optJSONObject(index) ?: return@mapNotNull null
+                val url = item.optString("url").trim()
+                if (!url.startsWith("wss://") && !url.startsWith("ws://")) return@mapNotNull null
+                ZunoTogetherServer(url, item.optInt("priority", 0))
+            }.sortedBy { it.priority }
+        } catch (_: Exception) {
+            emptyList()
+        }
 
     // ---------------------------------------------------------------- HTTP
     private suspend fun request(
@@ -149,6 +168,32 @@ object ZunoPanel {
                 conn?.disconnect()
             }
         }
+
+    /** Refresh active Listen Together servers configured from the admin panel. */
+    suspend fun refreshTogetherServers(c: Context): List<ZunoTogetherServer>? {
+        val body = request(
+            "GET",
+            "/rest/v1/together_servers?select=url,priority&is_active=eq.true&order=priority.asc,created_at.asc",
+        ) ?: return null
+        return try {
+            val array = JSONArray(body)
+            val servers = (0 until array.length()).mapNotNull { index ->
+                val item = array.optJSONObject(index) ?: return@mapNotNull null
+                val url = item.optString("url").trim()
+                if (!url.startsWith("wss://") && !url.startsWith("ws://")) return@mapNotNull null
+                ZunoTogetherServer(url, item.optInt("priority", 0))
+            }.sortedBy { it.priority }
+            prefs(c).edit().putString(
+                TOGETHER_SERVERS_KEY,
+                JSONArray().apply {
+                    servers.forEach { put(JSONObject().put("url", it.url).put("priority", it.priority)) }
+                }.toString(),
+            ).apply()
+            servers
+        } catch (_: Exception) {
+            null
+        }
+    }
 
     // ---------------------------------------------------------------- device
     fun deviceId(c: Context): String {
@@ -683,6 +728,7 @@ object ZunoPanelState {
     suspend fun refresh(c: Context) {
         init(c)
         ZunoPanel.retryPendingSongPlays(c)
+        ZunoPanel.refreshTogetherServers(c)
         ZunoPanel.refreshBanners(c)?.let { banners.value = it }
         ZunoPanel.refreshSongs(c)?.let { songs.value = it }
         ZunoPanel.refreshTopSongs(c)?.let { topSongs.value = it }

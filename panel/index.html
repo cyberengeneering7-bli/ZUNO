@@ -693,10 +693,16 @@ A.srvAdd = () => modal("New server", srvForm(), async (v, f) => { await ok(sb.fr
 A.srvEdit = d => { const s = window._srv.find(x => x.id === d.id); modal("Edit server", srvForm(s), async (v, f) => { await ok(sb.from("together_servers").update(srvPayload(v, f)).eq("id", s.id)); VIEWS.servers(); }); };
 A.srvDel = async d => { if (confirmBox("Delete?")) { await ok(sb.from("together_servers").delete().eq("id", d.id)); VIEWS.servers(); } };
 A.srvTest = d => {
-  const s = window._srv.find(x => x.id === d.id); toast("Testing…");
-  let done = false; const ws = new WebSocket(s.url);
-  const end = (m, e) => { if (!done) { done = true; toast(m, e); try { ws.close(); } catch (x) {} } };
-  ws.onopen = () => end("Server connect ho gaya"); ws.onerror = () => end("Connect nahi hua", true); setTimeout(() => end("Timeout (free server so raha ho sakta hai)", true), 20000);
+  const s = window._srv.find(x => x.id === d.id); toast("Health check…");
+  let health;
+  try { health = new URL(s.url); health.protocol = health.protocol === "wss:" ? "https:" : "http:"; health.pathname = "/health"; health.search = ""; health.hash = ""; }
+  catch (e) { toast("URL galat hai", true); return; }
+  const controller = new AbortController(); const timer = setTimeout(() => controller.abort(), 15000);
+  fetch(health.toString(), { signal: controller.signal, cache: "no-store" }).then(async r => {
+    clearTimeout(timer);
+    if (!r.ok) throw new Error("HTTP " + r.status);
+    toast("Server healthy hai");
+  }).catch(e => { clearTimeout(timer); toast("Health check failed — app ke native test se verify karein", true); });
 };
 
 /* ================= About page ================= */

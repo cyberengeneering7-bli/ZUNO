@@ -37,6 +37,7 @@ import com.metrolist.music.utils.NetworkConnectivityObserver
 import com.metrolist.music.utils.dataStore
 import com.metrolist.music.utils.get
 import com.metrolist.music.utils.safeDataStoreEdit
+import com.metrolist.music.zuno.ZunoPanel
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -637,7 +638,8 @@ class ListenTogetherClient
 
         private fun getServerUrl(): String {
             val configuredUrl = context.dataStore.get(ListenTogetherServerUrlKey, DEFAULT_SERVER_URL)
-            return normalizeServerUrl(configuredUrl)
+            val panelUrl = ZunoPanel.cachedTogetherServers(context).firstOrNull()?.url
+            return normalizeServerUrl(panelUrl ?: configuredUrl)
         }
 
         /**
