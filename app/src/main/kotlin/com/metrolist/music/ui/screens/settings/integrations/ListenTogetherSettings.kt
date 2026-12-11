@@ -124,7 +124,7 @@ fun ListenTogetherSettings(navController: NavController) {
         ZunoPanel.refreshTogetherServers(context)?.let { remoteServers ->
             val remote = remoteServers.map { server ->
                 ListenTogetherServer(
-                    name = "Admin: ${server.url.substringAfter(\"://\").substringBefore('/')}",
+                    name = "Admin: ${server.url.substringAfter("://").substringBefore('/')}",
                     url = server.url,
                     location = "Admin panel",
                     operator = "ZUNO",
