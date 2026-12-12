@@ -14,6 +14,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.carousel.HorizontalMultiBrowseCarousel
@@ -32,6 +33,7 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -43,6 +45,7 @@ import coil3.request.ImageRequest
 import coil3.request.crossfade
 import com.metrolist.music.ui.component.shimmer.ShimmerHost
 import kotlinx.coroutines.delay
+import com.metrolist.music.R
 
 /**
  * ZUNO home banner (data panel se aata hai).
@@ -87,7 +90,7 @@ fun ZunoBannerCarousel(
         modifier =
             modifier
                 .fillMaxWidth()
-                .height(340.dp)
+                .height(304.dp)
                 .padding(horizontal = 16.dp),
         contentAlignment = Alignment.Center,
     ) {
@@ -98,7 +101,7 @@ fun ZunoBannerCarousel(
             modifier =
                 Modifier
                     .fillMaxWidth()
-                    .height(340.dp),
+                    .height(304.dp),
         ) { i ->
             val banner = items[i]
             ZunoBannerCard(
@@ -203,6 +206,25 @@ private fun ZunoBannerCard(
                     overflow = TextOverflow.Ellipsis,
                 )
             }
+        }
+
+        Box(
+            modifier =
+                Modifier
+                    .align(Alignment.BottomEnd)
+                    .padding(end = 18.dp, bottom = 18.dp)
+                    .size(52.dp)
+                    .clip(RoundedCornerShape(18.dp))
+                    .background(Color.White.copy(alpha = 0.18f))
+                    .border(1.dp, Color.White.copy(alpha = 0.35f), RoundedCornerShape(18.dp)),
+            contentAlignment = Alignment.Center,
+        ) {
+            Icon(
+                painter = painterResource(R.drawable.play),
+                contentDescription = "Play ${banner.title}",
+                tint = Color.White,
+                modifier = Modifier.size(22.dp),
+            )
         }
 
         Box(

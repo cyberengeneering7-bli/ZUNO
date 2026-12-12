@@ -7,6 +7,8 @@ package com.metrolist.music.zuno
 
 import android.app.Activity
 import android.content.Context
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
@@ -247,8 +249,8 @@ fun ZunoPicks(modifier: Modifier = Modifier) {
                 text = section.name,
                 style = MaterialTheme.typography.headlineSmall,
                 fontWeight = FontWeight.Bold,
-                color = MaterialTheme.colorScheme.primary,
-                modifier = Modifier.padding(start = 16.dp, end = 16.dp, top = 12.dp, bottom = 8.dp),
+                color = MaterialTheme.colorScheme.onSurface,
+                modifier = Modifier.padding(start = 16.dp, end = 16.dp, top = 18.dp, bottom = 10.dp),
             )
             LazyRow(
                 contentPadding = PaddingValues(horizontal = 16.dp),
@@ -258,9 +260,11 @@ fun ZunoPicks(modifier: Modifier = Modifier) {
                     Column(
                         modifier =
                             Modifier
-                                .width(140.dp)
-                                .clip(RoundedCornerShape(14.dp))
-                                .clickable { playerConnection?.let { playZunoSong(context, it, s, "category", section.name, section.name) } },
+                            .width(140.dp)
+                            .clip(RoundedCornerShape(14.dp))
+                            .background(Color.White.copy(alpha = 0.035f))
+                            .border(1.dp, Color.White.copy(alpha = 0.08f), RoundedCornerShape(14.dp))
+                            .clickable { playerConnection?.let { playZunoSong(context, it, s, "category", section.name, section.name) } },
                     ) {
                         AsyncImage(
                             model = s.cover(),
