@@ -7,12 +7,14 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
@@ -183,6 +185,53 @@ private fun ZunoBannerCard(
                     ),
         )
 
+        Row(
+            modifier =
+                Modifier
+                    .align(Alignment.TopStart)
+                    .fillMaxWidth()
+                    .padding(horizontal = 16.dp, vertical = 14.dp),
+            horizontalArrangement = Arrangement.SpaceBetween,
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Text(
+                text = "FEATURED • ZUNO",
+                color = Color(0xFF111116),
+                fontSize = 10.sp,
+                fontWeight = FontWeight.ExtraBold,
+                letterSpacing = 1.sp,
+                modifier =
+                    Modifier
+                        .clip(RoundedCornerShape(50))
+                        .background(Color.White.copy(alpha = 0.92f))
+                        .border(1.dp, Color.White.copy(alpha = 0.95f), RoundedCornerShape(50))
+                        .padding(horizontal = 12.dp, vertical = 7.dp),
+            )
+
+            Row(
+                modifier =
+                    Modifier
+                        .size(34.dp)
+                        .clip(RoundedCornerShape(50))
+                        .background(Color.White.copy(alpha = 0.20f))
+                        .border(1.dp, Color.White.copy(alpha = 0.42f), RoundedCornerShape(50)),
+                horizontalArrangement = Arrangement.Center,
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                repeat(3) { index ->
+                    Box(
+                        modifier =
+                            Modifier
+                                .padding(horizontal = 1.5.dp)
+                                .width(2.dp)
+                                .height((7 + index * 4).dp)
+                                .clip(RoundedCornerShape(50))
+                                .background(Color.White),
+                    )
+                }
+            }
+        }
+
         Column(
             modifier =
                 Modifier
@@ -214,16 +263,16 @@ private fun ZunoBannerCard(
                 Modifier
                     .align(Alignment.BottomEnd)
                     .padding(end = 18.dp, bottom = 18.dp)
-                    .size(52.dp)
-                    .clip(RoundedCornerShape(18.dp))
-                    .background(Color.White.copy(alpha = 0.18f))
-                    .border(1.dp, Color.White.copy(alpha = 0.35f), RoundedCornerShape(18.dp)),
+                    .size(48.dp)
+                    .clip(RoundedCornerShape(50))
+                    .background(Color.White.copy(alpha = 0.92f))
+                    .border(1.dp, Color.White, RoundedCornerShape(50)),
             contentAlignment = Alignment.Center,
         ) {
             Icon(
                 painter = painterResource(R.drawable.play),
                 contentDescription = "Play ${banner.title}",
-                tint = Color.White,
+                tint = Color(0xFF111116),
                 modifier = Modifier.size(22.dp),
             )
         }

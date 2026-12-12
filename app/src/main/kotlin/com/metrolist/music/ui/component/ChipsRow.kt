@@ -77,13 +77,13 @@ fun <E> ChipsRow(
                 label = { Text(label) },
                 selected = currentValue == value,
                 colors = FilterChipDefaults.filterChipColors(
-                    containerColor = Color.White.copy(alpha = 0.06f),
-                    selectedContainerColor = MaterialTheme.colorScheme.primary.copy(alpha = 0.88f),
-                    labelColor = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.78f),
-                    selectedLabelColor = MaterialTheme.colorScheme.onPrimary,
+                    containerColor = Color.White.copy(alpha = 0.10f),
+                    selectedContainerColor = Color.White.copy(alpha = 0.94f),
+                    labelColor = Color.White.copy(alpha = 0.92f),
+                    selectedLabelColor = Color(0xFF0D0D10),
                 ),
                 onClick = { onValueUpdate(value) },
-                shape = RoundedCornerShape(16.dp),
+                shape = RoundedCornerShape(50),
                 border = null,
             )
 
