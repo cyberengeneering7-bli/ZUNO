@@ -166,9 +166,38 @@ private fun ZunoBannerCard(
                         .graphicsLayer {
                             scaleX = 1.45f
                             scaleY = 1.45f
-                        },
+                },
             )
         }
+
+        // jj.html-inspired vibrant liquid glow: the real banner image remains underneath.
+        Box(
+            modifier =
+                Modifier
+                    .fillMaxSize()
+                    .background(
+                        Brush.linearGradient(
+                            colors =
+                                listOf(
+                                    Color(0xB8F000A8),
+                                    Color(0x665D20E8),
+                                    Color(0x222B5BFF),
+                                    Color.Transparent,
+                                ),
+                        ),
+                    ),
+        )
+        Box(
+            modifier =
+                Modifier
+                    .fillMaxSize()
+                    .background(
+                        Brush.radialGradient(
+                            colors = listOf(Color(0x99FF55D8), Color.Transparent),
+                            radius = 560f,
+                        ),
+                    ),
+        )
 
         Box(
             modifier =
