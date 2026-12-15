@@ -67,6 +67,24 @@ data class ZunoBanner(
     val colorEnd: Color = Color(0xFFEB4060),
 )
 
+private data class ZunoMoodTheme(
+    val pill: String,
+    val glow: Color,
+    val secondaryGlow: Color,
+    val aura: Color,
+)
+
+private fun zunoMoodTheme(title: String?): ZunoMoodTheme = when (title?.lowercase()) {
+    "relax" -> ZunoMoodTheme("RELAX • CHILL WAVE", Color(0x9956BDF8), Color(0x5542A5A5), Color(0x3838BDF8))
+    "feel good" -> ZunoMoodTheme("FEEL GOOD • SUNLIT", Color(0x99FBBF24), Color(0x55F43F5E), Color(0x38FBBF24))
+    "energize" -> ZunoMoodTheme("ENERGIZE • HIGH BPM", Color(0xB8F43F5E), Color(0x55F97316), Color(0x3DF43F5E))
+    "commute" -> ZunoMoodTheme("COMMUTE • SMOOTH DRIVE", Color(0x996366F1), Color(0x554338CA), Color(0x386366F1))
+    "party" -> ZunoMoodTheme("PARTY • CLUB ANTHEMS", Color(0xB8EC4899), Color(0x665D20E8), Color(0x3DEC4899))
+    "workout" -> ZunoMoodTheme("WORKOUT • BEAST MODE", Color(0xB8EF4444), Color(0x553F3F46), Color(0x3DEF4444))
+    "sad" -> ZunoMoodTheme("SAD • LATE NIGHT ACOUSTIC", Color(0x9994A3B8), Color(0x5543346E), Color(0x3894A3B8))
+    else -> ZunoMoodTheme("ROMANCE • FEATURED", Color(0xB8F000A8), Color(0x665D20E8), Color(0x3DC084FC))
+}
+
 /** Ek baar mein sabse zyada itne banner (pinned pehle). */
 private const val MAX_BANNERS = 20
 
@@ -79,6 +97,7 @@ private const val MAX_BANNERS = 20
 fun ZunoBannerCarousel(
     banners: List<ZunoBanner>,
     onBannerClick: (ZunoBanner) -> Unit,
+    moodTitle: String? = null,
     modifier: Modifier = Modifier,
 ) {
     val items = remember(banners) { banners.take(MAX_BANNERS) }
@@ -109,6 +128,7 @@ fun ZunoBannerCarousel(
             val banner = items[i]
             ZunoBannerCard(
                 banner = banner,
+                moodTheme = zunoMoodTheme(moodTitle),
                 onClick = { onBannerClick(banner) },
                 modifier = Modifier.maskClip(shape),
             )
@@ -119,6 +139,7 @@ fun ZunoBannerCarousel(
 @Composable
 private fun ZunoBannerCard(
     banner: ZunoBanner,
+    moodTheme: ZunoMoodTheme,
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
@@ -179,9 +200,9 @@ private fun ZunoBannerCard(
                         Brush.linearGradient(
                             colors =
                                 listOf(
-                                    Color(0xB8F000A8),
-                                    Color(0x665D20E8),
-                                    Color(0x222B5BFF),
+                                    moodTheme.glow,
+                                    moodTheme.secondaryGlow,
+                                    moodTheme.aura.copy(alpha = 0.18f),
                                     Color.Transparent,
                                 ),
                         ),
@@ -193,7 +214,7 @@ private fun ZunoBannerCard(
                     .fillMaxSize()
                     .background(
                         Brush.radialGradient(
-                            colors = listOf(Color(0x99FF55D8), Color.Transparent),
+                            colors = listOf(moodTheme.aura, Color.Transparent),
                             radius = 560f,
                         ),
                     ),
@@ -224,7 +245,7 @@ private fun ZunoBannerCard(
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Text(
-                text = "FEATURED • ZUNO",
+                text = moodTheme.pill,
                 color = Color(0xFF111116),
                 fontSize = 10.sp,
                 fontWeight = FontWeight.ExtraBold,

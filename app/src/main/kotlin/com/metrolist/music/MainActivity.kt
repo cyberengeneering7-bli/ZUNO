@@ -29,6 +29,7 @@ import androidx.compose.animation.fadeOut
 import androidx.compose.animation.slideInHorizontally
 import androidx.compose.animation.slideOutHorizontally
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -1113,7 +1114,12 @@ class MainActivity : FragmentActivity() {
                                         },
                                         actions = {
                                             if (showHistoryButton) {
-                                                IconButton(onClick = { navController.navigate("zuno_notifications") }) {
+                                                IconButton(
+                                                    onClick = { navController.navigate("zuno_notifications") },
+                                                    modifier = Modifier
+                                                        .background(Color.White.copy(alpha = 0.08f), RoundedCornerShape(50))
+                                                        .border(1.dp, Color.White.copy(alpha = 0.18f), RoundedCornerShape(50)),
+                                                ) {
                                                     Icon(
                                                         painter = painterResource(R.drawable.notification),
                                                         contentDescription = "Notifications",
@@ -1121,7 +1127,12 @@ class MainActivity : FragmentActivity() {
                                                 }
                                             }
                                             if (listenTogetherInTopBar) {
-                                                IconButton(onClick = { navController.navigate("listen_together_from_topbar") }) {
+                                                IconButton(
+                                                    onClick = { navController.navigate("listen_together_from_topbar") },
+                                                    modifier = Modifier
+                                                        .background(Color.White.copy(alpha = 0.08f), RoundedCornerShape(50))
+                                                        .border(1.dp, Color.White.copy(alpha = 0.18f), RoundedCornerShape(50)),
+                                                ) {
                                                     Icon(
                                                         painter = painterResource(R.drawable.group_outlined),
                                                         contentDescription = stringResource(R.string.together),
@@ -1132,8 +1143,8 @@ class MainActivity : FragmentActivity() {
                                         scrollBehavior = topAppBarScrollBehavior,
                                         colors =
                                             TopAppBarDefaults.topAppBarColors(
-                                                containerColor = if (pureBlack) Color.Black else MaterialTheme.colorScheme.surfaceContainer,
-                                                scrolledContainerColor = if (pureBlack) Color.Black else MaterialTheme.colorScheme.surfaceContainer,
+                                                containerColor = if (pureBlack) Color.Black else MaterialTheme.colorScheme.surface.copy(alpha = 0.72f),
+                                                scrolledContainerColor = if (pureBlack) Color.Black else MaterialTheme.colorScheme.surface.copy(alpha = 0.72f),
                                                 titleContentColor = MaterialTheme.colorScheme.onSurface,
                                                 actionIconContentColor = MaterialTheme.colorScheme.onSurfaceVariant,
                                                 navigationIconContentColor = MaterialTheme.colorScheme.onSurfaceVariant,

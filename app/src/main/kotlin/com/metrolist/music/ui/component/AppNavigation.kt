@@ -330,14 +330,14 @@ private fun LiquidGlassNavigationBar(
                     chromaticAberration = chromaticAberration,
                     depthEffect = depthEffect,
                 )
-                .background(baseColor.copy(alpha = 0.27f), shape)
+                .background(baseColor.copy(alpha = 0.18f), shape)
                 .background(
                     Brush.verticalGradient(
-                        listOf(Color.White.copy(alpha = 0.17f), Color.White.copy(alpha = 0.035f), Color.Transparent),
+                        listOf(Color.White.copy(alpha = 0.14f), Color.White.copy(alpha = 0.025f), Color.Transparent),
                     ),
                     shape,
                 )
-                .border(1.dp, Color.White.copy(alpha = 0.46f), shape)
+                .border(1.dp, Color.White.copy(alpha = 0.38f), shape)
                 .padding(horizontal = if (compact) 6.dp else 5.dp, vertical = 5.dp),
             horizontalArrangement = Arrangement.spacedBy(2.dp),
             verticalAlignment = Alignment.CenterVertically,

@@ -133,6 +133,7 @@ private val builtInSongBanners = listOf(
 @Composable
 fun ZunoHomeBanners(
     navController: NavController,
+    moodTitle: String? = null,
     modifier: Modifier = Modifier,
 ) {
     val context = LocalContext.current
@@ -211,6 +212,7 @@ fun ZunoHomeBanners(
 
     ZunoBannerCarousel(
         banners = banners,
+        moodTitle = moodTitle,
         onBannerClick = { b ->
             when (b.actionType) {
                 "playlist" -> if (b.actionValue.isNotBlank()) navController.navigate("online_playlist/${b.actionValue}")

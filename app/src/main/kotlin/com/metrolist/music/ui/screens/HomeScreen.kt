@@ -1260,6 +1260,7 @@ fun HomeScreen(
                     item(key = "zuno_banner") {
                         ZunoHomeBanners(
                             navController = navController,
+                            moodTitle = selectedChip?.title,
                             modifier = Modifier.padding(top = 8.dp, bottom = 8.dp),
                         )
                     }

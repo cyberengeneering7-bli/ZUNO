@@ -1896,6 +1896,7 @@ fun BottomSheetPlayer(
                                     isPlayerExpanded = isExpandedProvider,
                                     isLandscape = true,
                                     isListenTogetherGuest = isListenTogetherGuest,
+                                    onNavigateBack = { state.collapseSoft() },
                                 )
                             }
                         }
@@ -1961,6 +1962,7 @@ fun BottomSheetPlayer(
                                     modifier = Modifier.nestedScroll(state.preUpPostDownNestedScrollConnection),
                                     isPlayerExpanded = isExpandedProvider,
                                     isListenTogetherGuest = isListenTogetherGuest,
+                                    onNavigateBack = { state.collapseSoft() },
                                 )
                             }
                         }
