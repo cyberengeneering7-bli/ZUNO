@@ -387,7 +387,7 @@ private fun LiquidGlassNavigationBar(
                         .weight(if (!compact && isSelected && !slimNav) 1.55f else 1f)
                         .fillMaxHeight()
                         .clip(CircleShape)
-                        .background(if (isSelected) foreground.copy(alpha = 0.18f) else Color.Transparent)
+                        .background(if (isSelected) Color.White.copy(alpha = 0.94f) else Color.Transparent)
                         .semantics { selected = isSelected }
                         .clickable(
                             interactionSource = interactionSource,
@@ -404,14 +404,14 @@ private fun LiquidGlassNavigationBar(
                     Icon(
                         painter = painterResource(id = iconRes),
                         contentDescription = stringResource(screen.titleId),
-                        tint = foreground,
+                        tint = if (isSelected) Color(0xFF111116) else foreground,
                     )
                     if (isSelected && !slimNav && !compact) {
                         Text(
                             text = stringResource(screen.titleId),
                             maxLines = 1,
                             overflow = TextOverflow.Ellipsis,
-                            color = foreground,
+                            color = Color(0xFF111116),
                             style = MaterialTheme.typography.labelMedium,
                             modifier = Modifier.padding(start = 5.dp),
                         )
