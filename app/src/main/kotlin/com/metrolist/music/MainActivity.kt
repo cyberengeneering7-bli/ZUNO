@@ -1117,12 +1117,15 @@ class MainActivity : FragmentActivity() {
                                                 IconButton(
                                                     onClick = { navController.navigate("zuno_notifications") },
                                                     modifier = Modifier
-                                                        .background(Color.White.copy(alpha = 0.08f), RoundedCornerShape(50))
-                                                        .border(1.dp, Color.White.copy(alpha = 0.18f), RoundedCornerShape(50)),
+                                                        .padding(horizontal = 2.dp)
+                                                        .size(36.dp)
+                                                        .background(Color.White.copy(alpha = 0.12f), RoundedCornerShape(50))
+                                                        .border(1.dp, Color.White.copy(alpha = 0.30f), RoundedCornerShape(50)),
                                                 ) {
                                                     Icon(
                                                         painter = painterResource(R.drawable.notification),
                                                         contentDescription = "Notifications",
+                                                        modifier = Modifier.size(18.dp),
                                                     )
                                                 }
                                             }
@@ -1130,12 +1133,15 @@ class MainActivity : FragmentActivity() {
                                                 IconButton(
                                                     onClick = { navController.navigate("listen_together_from_topbar") },
                                                     modifier = Modifier
-                                                        .background(Color.White.copy(alpha = 0.08f), RoundedCornerShape(50))
-                                                        .border(1.dp, Color.White.copy(alpha = 0.18f), RoundedCornerShape(50)),
+                                                        .padding(horizontal = 2.dp)
+                                                        .size(36.dp)
+                                                        .background(Color.White.copy(alpha = 0.12f), RoundedCornerShape(50))
+                                                        .border(1.dp, Color.White.copy(alpha = 0.30f), RoundedCornerShape(50)),
                                                 ) {
                                                     Icon(
                                                         painter = painterResource(R.drawable.group_outlined),
                                                         contentDescription = stringResource(R.string.together),
+                                                        modifier = Modifier.size(18.dp),
                                                     )
                                                 }
                                             }

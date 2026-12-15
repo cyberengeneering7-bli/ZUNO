@@ -4,7 +4,6 @@ import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -14,7 +13,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
@@ -68,21 +66,24 @@ data class ZunoBanner(
 )
 
 private data class ZunoMoodTheme(
-    val pill: String,
     val glow: Color,
     val secondaryGlow: Color,
     val aura: Color,
 )
 
-private fun zunoMoodTheme(title: String?): ZunoMoodTheme = when (title?.lowercase()) {
-    "relax" -> ZunoMoodTheme("RELAX • CHILL WAVE", Color(0x9956BDF8), Color(0x5542A5A5), Color(0x3838BDF8))
-    "feel good" -> ZunoMoodTheme("FEEL GOOD • SUNLIT", Color(0x99FBBF24), Color(0x55F43F5E), Color(0x38FBBF24))
-    "energize" -> ZunoMoodTheme("ENERGIZE • HIGH BPM", Color(0xB8F43F5E), Color(0x55F97316), Color(0x3DF43F5E))
-    "commute" -> ZunoMoodTheme("COMMUTE • SMOOTH DRIVE", Color(0x996366F1), Color(0x554338CA), Color(0x386366F1))
-    "party" -> ZunoMoodTheme("PARTY • CLUB ANTHEMS", Color(0xB8EC4899), Color(0x665D20E8), Color(0x3DEC4899))
-    "workout" -> ZunoMoodTheme("WORKOUT • BEAST MODE", Color(0xB8EF4444), Color(0x553F3F46), Color(0x3DEF4444))
-    "sad" -> ZunoMoodTheme("SAD • LATE NIGHT ACOUSTIC", Color(0x9994A3B8), Color(0x5543346E), Color(0x3894A3B8))
-    else -> ZunoMoodTheme("ROMANCE • FEATURED", Color(0xB8F000A8), Color(0x665D20E8), Color(0x3DC084FC))
+private fun zunoMoodTheme(title: String?, banner: ZunoBanner): ZunoMoodTheme = when (title?.trim()?.lowercase()) {
+    "relax" -> ZunoMoodTheme(Color(0x9956BDF8), Color(0x5542A5A5), Color(0x3838BDF8))
+    "feel good" -> ZunoMoodTheme(Color(0x99FBBF24), Color(0x55F43F5E), Color(0x38FBBF24))
+    "energize" -> ZunoMoodTheme(Color(0xB8F43F5E), Color(0x55F97316), Color(0x3DF43F5E))
+    "commute" -> ZunoMoodTheme(Color(0x996366F1), Color(0x554338CA), Color(0x386366F1))
+    "party" -> ZunoMoodTheme(Color(0xB8EC4899), Color(0x665D20E8), Color(0x3DEC4899))
+    "workout" -> ZunoMoodTheme(Color(0xB8EF4444), Color(0x553F3F46), Color(0x3DEF4444))
+    "sad" -> ZunoMoodTheme(Color(0x9994A3B8), Color(0x5543346E), Color(0x3894A3B8))
+    else -> ZunoMoodTheme(
+        glow = banner.colorStart.copy(alpha = 0.72f),
+        secondaryGlow = banner.colorEnd.copy(alpha = 0.42f),
+        aura = banner.colorStart.copy(alpha = 0.24f),
+    )
 }
 
 /** Ek baar mein sabse zyada itne banner (pinned pehle). */
@@ -128,7 +129,7 @@ fun ZunoBannerCarousel(
             val banner = items[i]
             ZunoBannerCard(
                 banner = banner,
-                moodTheme = zunoMoodTheme(moodTitle),
+                moodTheme = zunoMoodTheme(moodTitle, banner),
                 onClick = { onBannerClick(banner) },
                 modifier = Modifier.maskClip(shape),
             )
@@ -235,53 +236,6 @@ private fun ZunoBannerCard(
                     ),
         )
 
-        Row(
-            modifier =
-                Modifier
-                    .align(Alignment.TopStart)
-                    .fillMaxWidth()
-                    .padding(horizontal = 16.dp, vertical = 14.dp),
-            horizontalArrangement = Arrangement.SpaceBetween,
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            Text(
-                text = moodTheme.pill,
-                color = Color(0xFF111116),
-                fontSize = 10.sp,
-                fontWeight = FontWeight.ExtraBold,
-                letterSpacing = 1.sp,
-                modifier =
-                    Modifier
-                        .clip(RoundedCornerShape(50))
-                        .background(Color.White.copy(alpha = 0.92f))
-                        .border(1.dp, Color.White.copy(alpha = 0.95f), RoundedCornerShape(50))
-                        .padding(horizontal = 12.dp, vertical = 7.dp),
-            )
-
-            Row(
-                modifier =
-                    Modifier
-                        .size(34.dp)
-                        .clip(RoundedCornerShape(50))
-                        .background(Color.White.copy(alpha = 0.20f))
-                        .border(1.dp, Color.White.copy(alpha = 0.42f), RoundedCornerShape(50)),
-                horizontalArrangement = Arrangement.Center,
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                repeat(3) { index ->
-                    Box(
-                        modifier =
-                            Modifier
-                                .padding(horizontal = 1.5.dp)
-                                .width(2.dp)
-                                .height((7 + index * 4).dp)
-                                .clip(RoundedCornerShape(50))
-                                .background(Color.White),
-                    )
-                }
-            }
-        }
-
         Column(
             modifier =
                 Modifier
@@ -315,14 +269,14 @@ private fun ZunoBannerCard(
                     .padding(end = 18.dp, bottom = 18.dp)
                     .size(48.dp)
                     .clip(RoundedCornerShape(50))
-                    .background(Color.White.copy(alpha = 0.92f))
-                    .border(1.dp, Color.White, RoundedCornerShape(50)),
+                    .background(Color.White.copy(alpha = 0.18f))
+                    .border(1.dp, Color.White.copy(alpha = 0.72f), RoundedCornerShape(50)),
             contentAlignment = Alignment.Center,
         ) {
             Icon(
                 painter = painterResource(R.drawable.play),
                 contentDescription = "Play ${banner.title}",
-                tint = Color(0xFF111116),
+                tint = Color.White,
                 modifier = Modifier.size(22.dp),
             )
         }
