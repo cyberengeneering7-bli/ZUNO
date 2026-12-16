@@ -1096,6 +1096,7 @@ class MusicService :
 
                 Timber.tag("MusicService").i("AudioTrackPlaybackParams changed to: $useAudioTrackParams")
 
+                playerInitialized.value = false
                 val currentIndex = player.currentMediaItemIndex
                 val currentPosition = player.currentPosition
                 val playWhenReady = player.playWhenReady
@@ -1133,6 +1134,7 @@ class MusicService :
 
                 player = newPlayer
                 _playerFlow.value = newPlayer
+                playerInitialized.value = true
 
                 Timber.tag("MusicService").i("Player recreated with AudioTrackPlaybackParams: $useAudioTrackParams")
             }
@@ -2201,12 +2203,25 @@ class MusicService :
     }
 
     fun playNext(items: List<MediaItem>) {
+        if (items.isEmpty()) return
+        if (!playerInitialized.value) {
+            Timber.tag(TAG).w("playNext ignored because player is not ready")
+            return
+        }
+        val activePlayer = runCatching { player }.getOrNull()
+        if (activePlayer == null) {
+            playerInitialized.value = false
+            Timber.tag(TAG).w("playNext ignored because ExoPlayer is unavailable")
+            return
+        }
+
+        runCatching {
         // If queue is empty or player is idle, play immediately instead
-        if (player.mediaItemCount == 0 || player.playbackState == STATE_IDLE) {
-            player.setMediaItems(items)
-            player.prepare()
+        if (activePlayer.mediaItemCount == 0 || activePlayer.playbackState == STATE_IDLE) {
+            activePlayer.setMediaItems(items)
+            activePlayer.prepare()
             if (castConnectionHandler?.isCasting?.value != true) {
-                player.play()
+                activePlayer.play()
             }
             return
         }
@@ -2214,33 +2229,33 @@ class MusicService :
         if (dataStore.get(PreventDuplicateTracksInQueueKey, false)) {
             val itemIds = items.map { it.mediaId }.toSet()
             val indicesToRemove = mutableListOf<Int>()
-            val currentIndex = player.currentMediaItemIndex
+            val currentIndex = activePlayer.currentMediaItemIndex
 
-            for (i in 0 until player.mediaItemCount) {
-                if (i != currentIndex && player.getMediaItemAt(i).mediaId in itemIds) {
+            for (i in 0 until activePlayer.mediaItemCount) {
+                if (i != currentIndex && activePlayer.getMediaItemAt(i).mediaId in itemIds) {
                     indicesToRemove.add(i)
                 }
             }
 
             // Remove from highest index to lowest to maintain index stability
             indicesToRemove.sortedDescending().forEach { index ->
-                player.removeMediaItem(index)
+                activePlayer.removeMediaItem(index)
             }
         }
 
-        val insertIndex = player.currentMediaItemIndex + 1
-        val shuffleEnabled = player.shuffleModeEnabled
+        val insertIndex = activePlayer.currentMediaItemIndex + 1
+        val shuffleEnabled = activePlayer.shuffleModeEnabled
 
         // Insert items immediately after the current item in the window/index space
-        player.addMediaItems(insertIndex, items)
-        player.prepare()
+        activePlayer.addMediaItems(insertIndex, items)
+        activePlayer.prepare()
 
         if (shuffleEnabled) {
             // Rebuild shuffle order so that newly inserted items are played next
-            val timeline = player.currentTimeline
+            val timeline = activePlayer.currentTimeline
             if (!timeline.isEmpty) {
                 val size = timeline.windowCount
-                val currentIndex = player.currentMediaItemIndex
+                val currentIndex = activePlayer.currentMediaItemIndex
 
                 // Newly inserted indices are a contiguous range [insertIndex, insertIndex + items.size)
                 val newIndices = (insertIndex until (insertIndex + items.size)).toSet()
@@ -2288,8 +2303,12 @@ class MusicService :
                     }
                 }
 
-                player.setShuffleOrder(DefaultShuffleOrder(finalOrder, System.currentTimeMillis()))
+                activePlayer.setShuffleOrder(DefaultShuffleOrder(finalOrder, System.currentTimeMillis()))
             }
+        }
+
+        }.onFailure { error ->
+            Timber.tag(TAG).w(error, "playNext ignored because player became unavailable")
         }
     }
 

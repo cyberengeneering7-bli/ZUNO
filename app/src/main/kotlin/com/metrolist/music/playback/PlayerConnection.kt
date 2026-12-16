@@ -296,7 +296,6 @@ class PlayerConnection(
             service.playNext(items)
         } catch (e: Exception) {
             Timber.tag(TAG).e(e, "Error in playNext")
-            throw e
         }
     }
 
