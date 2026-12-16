@@ -780,6 +780,7 @@
     <string name="song_title_column">Song title column</string>
     <string name="youtube_url_column">YouTube URL column (optional)</string>
     <string name="continue_action">Continue</string>
+    <string name="choose_google_account">Choose the Google account to use with ZUNO</string>
     <string name="importing_csv">Importing CSV…</string>
     <string name="importing_playlist">Importing playlist…</string>
 

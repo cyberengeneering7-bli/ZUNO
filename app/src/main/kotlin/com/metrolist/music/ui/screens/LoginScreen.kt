@@ -5,6 +5,7 @@
 
 package com.metrolist.music.ui.screens
 
+import android.accounts.AccountManager
 import android.annotation.SuppressLint
 import android.content.Intent
 import android.net.Uri
@@ -14,6 +15,8 @@ import android.webkit.WebResourceRequest
 import android.webkit.WebView
 import android.webkit.WebViewClient
 import androidx.activity.compose.BackHandler
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
@@ -44,6 +47,7 @@ import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -112,6 +116,16 @@ fun LoginScreen(
     val context = LocalContext.current
     val coroutineScope = rememberCoroutineScope()
     val jsInterface = remember { LoginJsInterface() }
+    var googleAccountEmail by remember { mutableStateOf<String?>(null) }
+    var accountChooserFinished by remember { mutableStateOf(isSwitchingChannel) }
+    val accountChooserLauncher =
+        rememberLauncherForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
+            googleAccountEmail =
+                result.data
+                    ?.getStringExtra(AccountManager.KEY_ACCOUNT_NAME)
+                    ?.takeIf(String::isNotBlank)
+            accountChooserFinished = true
+        }
     var loginStage by remember { mutableStateOf(LoginStage.Authenticating) }
     var webViewRef by remember { mutableStateOf<WebView?>(null) }
     var accounts by remember { mutableStateOf<List<YouTubeAccount>>(emptyList()) }
@@ -119,6 +133,22 @@ fun LoginScreen(
     var errorMessage by remember { mutableStateOf<String?>(null) }
     // ZUNO: jab tak pehla page load na ho, logo + loader dikhao (black screen nahi)
     var pageReady by remember { mutableStateOf(false) }
+
+    LaunchedEffect(isSwitchingChannel) {
+        if (!isSwitchingChannel && !accountChooserFinished) {
+            accountChooserLauncher.launch(
+                AccountManager.newChooseAccountIntent(
+                    null,
+                    arrayOf("com.google"),
+                    null,
+                    context.getString(R.string.choose_google_account),
+                    null,
+                    null,
+                    null,
+                ),
+            )
+        }
+    }
 
     suspend fun extractAuthData(webView: WebView?): AuthData? {
         val view = webView ?: return null
@@ -307,10 +337,11 @@ fun LoginScreen(
                 .windowInsetsPadding(LocalPlayerAwareWindowInsets.current)
                 .fillMaxSize(),
     ) {
-        AndroidView(
-            modifier = Modifier.fillMaxSize().padding(top = 64.dp),
-            factory = { webViewContext ->
-                WebView(webViewContext).apply {
+        if (accountChooserFinished) {
+            AndroidView(
+                modifier = Modifier.fillMaxSize().padding(top = 64.dp),
+                factory = { webViewContext ->
+                    WebView(webViewContext).apply {
                     setBackgroundColor(android.graphics.Color.WHITE)
                     webViewClient =
                         object : WebViewClient() {
@@ -357,16 +388,20 @@ fun LoginScreen(
                     if (isSwitchingChannel) {
                         restoreYouTubeCookies(YouTube.cookie)
                     }
-                    loadUrl(
-                        if (isSwitchingChannel) {
-                            "https://music.youtube.com"
-                        } else {
-                            "https://accounts.google.com/ServiceLogin?continue=https%3A%2F%2Fmusic.youtube.com"
-                        },
-                    )
-                }
-            },
-        )
+                        val loginUrl =
+                            Uri.parse("https://accounts.google.com/ServiceLogin")
+                                .buildUpon()
+                                .appendQueryParameter("continue", "https://music.youtube.com")
+                                .apply {
+                                    googleAccountEmail?.let { appendQueryParameter("Email", it) }
+                                }
+                                .build()
+                                .toString()
+                        loadUrl(if (isSwitchingChannel) "https://music.youtube.com" else loginUrl)
+                    }
+                },
+            )
+        }
 
         if (!pageReady) {
             Box(
