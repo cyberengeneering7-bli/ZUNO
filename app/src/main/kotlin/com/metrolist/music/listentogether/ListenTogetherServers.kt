@@ -20,10 +20,10 @@ object ListenTogetherServers {
     private const val ServersJson = """
         [
           {
-            "name": "The Meowery",
-            "url": "wss://metroserverx.meowery.eu/ws",
-            "location": "Poland",
-            "operator": "Nyx"
+            "name": "ZUNO India",
+            "url": "wss://devsalman.onrender.com/ws",
+            "location": "India",
+            "operator": "ZUNO"
           }
         ]
     """

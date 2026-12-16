@@ -70,13 +70,13 @@ private val glassTextColorChoices = listOf(
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun LiquidNavigationSettings(navController: NavController) {
-    val (enabled, onEnabledChange) = rememberPreference(LiquidGlassEnabledKey, false)
-    val (vibrancy, onVibrancyChange) = rememberPreference(LiquidGlassVibrancyKey, 1.4f)
-    val (blurRadius, onBlurRadiusChange) = rememberPreference(LiquidGlassBlurRadiusKey, 61f)
-    val (refractionHeight, onRefractionHeightChange) = rememberPreference(LiquidGlassRefractionHeightKey, 12f)
-    val (refractionAmount, onRefractionAmountChange) = rememberPreference(LiquidGlassRefractionAmountKey, 24f)
-    val (chromaticAberration, onChromaticAberrationChange) = rememberPreference(LiquidGlassChromaticAberrationKey, 0.5f)
-    val (depthEffect, onDepthEffectChange) = rememberPreference(LiquidGlassDepthEffectKey, 0.2f)
+    val (enabled, onEnabledChange) = rememberPreference(LiquidGlassEnabledKey, true)
+    val (vibrancy, onVibrancyChange) = rememberPreference(LiquidGlassVibrancyKey, 1.9f)
+    val (blurRadius, onBlurRadiusChange) = rememberPreference(LiquidGlassBlurRadiusKey, 0f)
+    val (refractionHeight, onRefractionHeightChange) = rememberPreference(LiquidGlassRefractionHeightKey, 41f)
+    val (refractionAmount, onRefractionAmountChange) = rememberPreference(LiquidGlassRefractionAmountKey, 8f)
+    val (chromaticAberration, onChromaticAberrationChange) = rememberPreference(LiquidGlassChromaticAberrationKey, 0.05f)
+    val (depthEffect, onDepthEffectChange) = rememberPreference(LiquidGlassDepthEffectKey, 0.04f)
     val (glassTextColorArgb, onGlassTextColorChange) = rememberPreference(LiquidGlassTextColorKey, -1)
 
     Column(

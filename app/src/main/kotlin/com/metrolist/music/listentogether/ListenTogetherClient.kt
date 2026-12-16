@@ -489,8 +489,6 @@ class ListenTogetherClient
             // Also load blocked usernames
             loadBlockedUsernames()
 
-            // Migrate old server URL to new one
-            migrateServerUrl()
         }
 
         /**
@@ -523,27 +521,6 @@ class ListenTogetherClient
                 }
             } catch (e: Exception) {
                 log(LogLevel.ERROR, "Failed to save blocked usernames", e.message)
-            }
-        }
-
-        /**
-         * Migrate old server URL to new one if needed
-         */
-        private fun migrateServerUrl() {
-            try {
-                val configuredUrl = context.dataStore.get(ListenTogetherServerUrlKey, DEFAULT_SERVER_URL)
-                val normalizedUrl = normalizeServerUrl(configuredUrl)
-
-                if (normalizedUrl != configuredUrl) {
-                    log(LogLevel.INFO, "Migrating server URL", "Old: $configuredUrl -> New: $normalizedUrl")
-                    scope.launch {
-                        context.safeDataStoreEdit { preferences ->
-                            preferences[ListenTogetherServerUrlKey] = normalizedUrl
-                        }
-                    }
-                }
-            } catch (e: Exception) {
-                log(LogLevel.ERROR, "Failed to migrate server URL", e.message)
             }
         }
 
@@ -629,11 +606,7 @@ class ListenTogetherClient
         private fun normalizeServerUrl(url: String): String {
             val trimmed = url.trim()
             if (trimmed.isEmpty()) return DEFAULT_SERVER_URL
-            return if (trimmed.contains("metroserver.meowery.eu", ignoreCase = true)) {
-                DEFAULT_SERVER_URL
-            } else {
-                trimmed
-            }
+            return trimmed
         }
 
         private fun getServerUrl(): String {

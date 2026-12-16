@@ -121,7 +121,7 @@ fun SettingsScreen(
 
     val queryState = remember { mutableStateOf("") }
     val query = queryState.value
-    val liquidGlassEnabled by com.metrolist.music.utils.rememberPreference(LiquidGlassEnabledKey, false)
+    val liquidGlassEnabled by com.metrolist.music.utils.rememberPreference(LiquidGlassEnabledKey, true)
     val (glassTextColorArgb) = com.metrolist.music.utils.rememberPreference(LiquidGlassTextColorKey, -1)
     val glassTextColor = Color(glassTextColorArgb)
 

@@ -195,13 +195,13 @@ private fun NewMiniPlayer(
         MiniPlayerBackgroundStyleKey,
         defaultValue = MiniPlayerBackgroundStyle.DEFAULT,
     )
-    val liquidGlassEnabled by rememberPreference(LiquidGlassEnabledKey, false)
-    val glassVibrancy by rememberPreference(LiquidGlassVibrancyKey, 1.4f)
-    val glassBlurRadius by rememberPreference(LiquidGlassBlurRadiusKey, 61f)
-    val glassRefractionHeight by rememberPreference(LiquidGlassRefractionHeightKey, 12f)
-    val glassRefractionAmount by rememberPreference(LiquidGlassRefractionAmountKey, 24f)
-    val glassChromaticAberration by rememberPreference(LiquidGlassChromaticAberrationKey, 0.5f)
-    val glassDepthEffect by rememberPreference(LiquidGlassDepthEffectKey, 0.2f)
+    val liquidGlassEnabled by rememberPreference(LiquidGlassEnabledKey, true)
+    val glassVibrancy by rememberPreference(LiquidGlassVibrancyKey, 1.9f)
+    val glassBlurRadius by rememberPreference(LiquidGlassBlurRadiusKey, 0f)
+    val glassRefractionHeight by rememberPreference(LiquidGlassRefractionHeightKey, 41f)
+    val glassRefractionAmount by rememberPreference(LiquidGlassRefractionAmountKey, 8f)
+    val glassChromaticAberration by rememberPreference(LiquidGlassChromaticAberrationKey, 0.05f)
+    val glassDepthEffect by rememberPreference(LiquidGlassDepthEffectKey, 0.04f)
     val (glassTextColorArgb) = rememberPreference(LiquidGlassTextColorKey, -1)
     val context = LocalContext.current
     var gradientColors by remember { mutableStateOf<List<Color>>(emptyList()) }
@@ -740,13 +740,13 @@ private fun LegacyMiniPlayer(
 ) {
     val playerConnection = LocalPlayerConnection.current ?: return
     val pureBlack by rememberPreference(PureBlackMiniPlayerKey, defaultValue = false)
-    val liquidGlassEnabled by rememberPreference(LiquidGlassEnabledKey, false)
-    val glassVibrancy by rememberPreference(LiquidGlassVibrancyKey, 1.4f)
-    val glassBlurRadius by rememberPreference(LiquidGlassBlurRadiusKey, 61f)
-    val glassRefractionHeight by rememberPreference(LiquidGlassRefractionHeightKey, 12f)
-    val glassRefractionAmount by rememberPreference(LiquidGlassRefractionAmountKey, 24f)
-    val glassChromaticAberration by rememberPreference(LiquidGlassChromaticAberrationKey, 0.5f)
-    val glassDepthEffect by rememberPreference(LiquidGlassDepthEffectKey, 0.2f)
+    val liquidGlassEnabled by rememberPreference(LiquidGlassEnabledKey, true)
+    val glassVibrancy by rememberPreference(LiquidGlassVibrancyKey, 1.9f)
+    val glassBlurRadius by rememberPreference(LiquidGlassBlurRadiusKey, 0f)
+    val glassRefractionHeight by rememberPreference(LiquidGlassRefractionHeightKey, 41f)
+    val glassRefractionAmount by rememberPreference(LiquidGlassRefractionAmountKey, 8f)
+    val glassChromaticAberration by rememberPreference(LiquidGlassChromaticAberrationKey, 0.05f)
+    val glassDepthEffect by rememberPreference(LiquidGlassDepthEffectKey, 0.04f)
 
     val playbackState by playerConnection.playbackState.collectAsState()
     val mediaMetadata by playerConnection.mediaMetadata.collectAsState()

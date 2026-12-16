@@ -35,6 +35,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.WindowInsetsSides
 import androidx.compose.foundation.layout.add
@@ -1113,36 +1114,36 @@ class MainActivity : FragmentActivity() {
                                             )
                                         },
                                         actions = {
-                                            if (showHistoryButton) {
-                                                IconButton(
-                                                    onClick = { navController.navigate("zuno_notifications") },
-                                                    modifier = Modifier
-                                                        .padding(horizontal = 2.dp)
-                                                        .size(36.dp)
-                                                        .background(Color.White.copy(alpha = 0.12f), RoundedCornerShape(50))
-                                                        .border(1.dp, Color.White.copy(alpha = 0.30f), RoundedCornerShape(50)),
-                                                ) {
-                                                    Icon(
-                                                        painter = painterResource(R.drawable.notification),
-                                                        contentDescription = "Notifications",
-                                                        modifier = Modifier.size(18.dp),
-                                                    )
+                                            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                                                if (showHistoryButton) {
+                                                    IconButton(
+                                                        onClick = { navController.navigate("zuno_notifications") },
+                                                        modifier = Modifier
+                                                            .size(36.dp)
+                                                            .background(Color.White.copy(alpha = 0.12f), RoundedCornerShape(50))
+                                                            .border(1.dp, Color.White.copy(alpha = 0.30f), RoundedCornerShape(50)),
+                                                    ) {
+                                                        Icon(
+                                                            painter = painterResource(R.drawable.notification),
+                                                            contentDescription = "Notifications",
+                                                            modifier = Modifier.size(18.dp),
+                                                        )
+                                                    }
                                                 }
-                                            }
-                                            if (listenTogetherInTopBar) {
-                                                IconButton(
-                                                    onClick = { navController.navigate("listen_together_from_topbar") },
-                                                    modifier = Modifier
-                                                        .padding(horizontal = 2.dp)
-                                                        .size(36.dp)
-                                                        .background(Color.White.copy(alpha = 0.12f), RoundedCornerShape(50))
-                                                        .border(1.dp, Color.White.copy(alpha = 0.30f), RoundedCornerShape(50)),
-                                                ) {
-                                                    Icon(
-                                                        painter = painterResource(R.drawable.group_outlined),
-                                                        contentDescription = stringResource(R.string.together),
-                                                        modifier = Modifier.size(18.dp),
-                                                    )
+                                                if (listenTogetherInTopBar) {
+                                                    IconButton(
+                                                        onClick = { navController.navigate("listen_together_from_topbar") },
+                                                        modifier = Modifier
+                                                            .size(36.dp)
+                                                            .background(Color.White.copy(alpha = 0.12f), RoundedCornerShape(50))
+                                                            .border(1.dp, Color.White.copy(alpha = 0.30f), RoundedCornerShape(50)),
+                                                    ) {
+                                                        Icon(
+                                                            painter = painterResource(R.drawable.group_outlined),
+                                                            contentDescription = stringResource(R.string.together),
+                                                            modifier = Modifier.size(18.dp),
+                                                        )
+                                                    }
                                                 }
                                             }
                                         },

@@ -296,12 +296,12 @@ private fun LiquidGlassNavigationBar(
     hasPlayer: Boolean,
     onCompactPlayerClick: () -> Unit,
 ) {
-    val vibrancy by rememberPreference(LiquidGlassVibrancyKey, 1.4f)
-    val blurRadius by rememberPreference(LiquidGlassBlurRadiusKey, 61f)
-    val refractionHeight by rememberPreference(LiquidGlassRefractionHeightKey, 12f)
-    val refractionAmount by rememberPreference(LiquidGlassRefractionAmountKey, 24f)
-    val chromaticAberration by rememberPreference(LiquidGlassChromaticAberrationKey, 0.5f)
-    val depthEffect by rememberPreference(LiquidGlassDepthEffectKey, 0.2f)
+    val vibrancy by rememberPreference(LiquidGlassVibrancyKey, 1.9f)
+    val blurRadius by rememberPreference(LiquidGlassBlurRadiusKey, 0f)
+    val refractionHeight by rememberPreference(LiquidGlassRefractionHeightKey, 41f)
+    val refractionAmount by rememberPreference(LiquidGlassRefractionAmountKey, 8f)
+    val chromaticAberration by rememberPreference(LiquidGlassChromaticAberrationKey, 0.05f)
+    val depthEffect by rememberPreference(LiquidGlassDepthEffectKey, 0.04f)
     val (glassTextColorArgb) = rememberPreference(LiquidGlassTextColorKey, -1)
     val haptics = LocalHapticFeedback.current
     val viewConfiguration = LocalViewConfiguration.current

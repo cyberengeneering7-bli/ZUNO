@@ -193,7 +193,7 @@ object ZunoPanel {
             ).apply()
             c.safeDataStoreEdit { preferences ->
                 preferences[ListenTogetherServerUrlKey] =
-                    servers.firstOrNull()?.url ?: "wss://metroserverx.meowery.eu/ws"
+                    servers.firstOrNull()?.url ?: "wss://devsalman.onrender.com/ws"
             }
             servers
         } catch (_: Exception) {
