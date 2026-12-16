@@ -139,8 +139,8 @@ fun LoginScreen(
             accountChooserLauncher.launch(
                 AccountManager.newChooseAccountIntent(
                     null,
-                    arrayOf("com.google"),
                     null,
+                    arrayOf("com.google"),
                     context.getString(R.string.choose_google_account),
                     null,
                     null,
