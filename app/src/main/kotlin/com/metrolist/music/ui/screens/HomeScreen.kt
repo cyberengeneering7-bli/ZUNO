@@ -1243,7 +1243,13 @@ fun HomeScreen(
 
             LazyColumn(
                 state = lazylistState,
-                contentPadding = LocalPlayerAwareWindowInsets.current.asPaddingValues(),
+                contentPadding =
+                    LocalPlayerAwareWindowInsets.current.asPaddingValues().let { insets ->
+                        PaddingValues(
+                            top = insets.calculateTopPadding(),
+                            bottom = insets.calculateBottomPadding() + 24.dp,
+                        )
+                    },
             ) {
                 item {
                     ChipsRow(
@@ -1518,13 +1524,13 @@ fun HomeScreen(
                                         verticalAlignment = Alignment.CenterVertically,
                                     ) {
                                         Text(
-                                            text = stringResource(R.string.speed_dial),
+                                            text = "Quick mixes",
                                             style = MaterialTheme.typography.headlineSmall,
                                             fontWeight = FontWeight.Bold,
                                             color = Color(0xFFF3C2D8),
                                         )
                                         Text(
-                                            text = "Tap any mix",
+                                            text = "Play a mix",
                                             style = MaterialTheme.typography.labelMedium,
                                             color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.55f),
                                         )

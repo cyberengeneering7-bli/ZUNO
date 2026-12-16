@@ -63,7 +63,7 @@ fun SpeedDialGridItem(
                             Color.Black.copy(alpha = 0.4f), // Top scrim for icon visibility on bright covers
                             Color.Transparent,
                             Color.Black.copy(alpha = 0.6f),
-                            Color.Black.copy(alpha = 0.9f)
+                            Color.Black.copy(alpha = 0.94f)
                         )
                     )
                 )
@@ -73,16 +73,16 @@ fun SpeedDialGridItem(
         Row(
             modifier = Modifier
                 .align(Alignment.BottomStart)
-                .padding(8.dp) // Reduced padding for tighter layout
+                .padding(horizontal = 10.dp, vertical = 8.dp)
                 .fillMaxWidth(),
             verticalAlignment = Alignment.CenterVertically
         ) {
             Text(
                 text = item.title,
-                style = MaterialTheme.typography.titleSmall, // Smaller, punchier font
+                style = MaterialTheme.typography.bodyMedium,
                 fontWeight = FontWeight.Bold,
                 color = Color.White,
-                maxLines = 1,
+                maxLines = 2,
                 overflow = TextOverflow.Ellipsis,
                 modifier = Modifier.weight(1f)
             )

@@ -1119,9 +1119,9 @@ class MainActivity : FragmentActivity() {
                                                     IconButton(
                                                         onClick = { navController.navigate("zuno_notifications") },
                                                         modifier = Modifier
-                                                            .size(36.dp)
-                                                            .background(Color.White.copy(alpha = 0.12f), RoundedCornerShape(50))
-                                                            .border(1.dp, Color.White.copy(alpha = 0.30f), RoundedCornerShape(50)),
+                                                            .size(44.dp)
+                                                            .background(Color.White.copy(alpha = 0.08f), RoundedCornerShape(14.dp))
+                                                            .border(1.dp, Color.White.copy(alpha = 0.18f), RoundedCornerShape(14.dp)),
                                                     ) {
                                                         Icon(
                                                             painter = painterResource(R.drawable.notification),
@@ -1134,9 +1134,9 @@ class MainActivity : FragmentActivity() {
                                                     IconButton(
                                                         onClick = { navController.navigate("listen_together_from_topbar") },
                                                         modifier = Modifier
-                                                            .size(36.dp)
-                                                            .background(Color.White.copy(alpha = 0.12f), RoundedCornerShape(50))
-                                                            .border(1.dp, Color.White.copy(alpha = 0.30f), RoundedCornerShape(50)),
+                                                            .size(44.dp)
+                                                            .background(Color.White.copy(alpha = 0.08f), RoundedCornerShape(14.dp))
+                                                            .border(1.dp, Color.White.copy(alpha = 0.18f), RoundedCornerShape(14.dp)),
                                                     ) {
                                                         Icon(
                                                             painter = painterResource(R.drawable.group_outlined),
