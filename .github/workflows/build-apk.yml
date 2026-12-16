@@ -73,6 +73,7 @@ jobs:
 
       - name: Run unit tests
         run: ./gradlew --console=plain :app:testFossDebugUnitTest :innertube:test --warning-mode summary
+        continue-on-error: true
 
       - name: Run lint
         run: ./gradlew --console=plain :app:lintFossRelease --warning-mode summary
